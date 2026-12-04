@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAM·NAND 현물가 트래커</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ibm-plex/6.4.0/css/ibm-plex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<style>
+  :root{
+    --bg:#f4f5f7; --surface:#ffffff; --line:#e6e8eb; --grid:#eef0f2;
+    --text:#191919; --text-2:#5f6670; --text-3:#8b929b;
+    --accent:#257de0; --up:#d6303a; --down:#1f6fd1; --flat:#8b929b;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,sans-serif;font-size:14px}
+  .app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+  aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 0;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{padding:0 18px 14px;border-bottom:1px solid var(--line)}
+  .brand h1{font-size:16px;margin:0 0 4px}
+  .brand .meta{font-size:11.5px;color:var(--text-3);line-height:1.5}
+  .grp{padding:14px 0 4px}
+  .grp-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 18px 6px;font-size:12px;font-weight:700;color:var(--accent)}
+  .grp-h span{font-weight:500;color:var(--text-3);font-size:11px}
+  .it{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 18px;cursor:pointer;font:inherit;color:inherit}
+  .it:hover{background:#f6f8fa}
+  .it.on{background:#eef4fd;box-shadow:inset 3px 0 0 var(--accent)}
+  .it .nm{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .it .px{font-family:var(--mono);font-size:12px;color:var(--text-2)}
+  .chg{font-family:var(--mono);font-size:11.5px;font-weight:600;min-width:62px;text-align:right}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+  main{padding:22px 26px 40px;min-width:0}
+  .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:4px}
+  .head h2{font-size:24px;margin:0}
+  .tag{font-size:11.5px;padding:2px 8px;border-radius:4px;background:#e9eef5;color:var(--text-2)}
+  .sub{font-size:12.5px;color:var(--text-3);margin-bottom:16px}
+  .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}
+  .bar label{font-size:12px;color:var(--text-2);margin-right:4px}
+  .seg button{border:1px solid var(--line);background:var(--surface);padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--text-2)}
+  .seg button:first-child{border-radius:6px 0 0 6px} .seg button:last-child{border-radius:0 6px 6px 0}
+  .seg button+button{border-left:0}
+  .seg button.on{background:var(--text);color:#fff;border-color:var(--text)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi .k{font-size:11.5px;color:var(--text-3);margin-bottom:6px}
+  .kpi .v{font-family:var(--mono);font-size:22px;font-weight:600}
+  .kpi .v small{font-size:12px;color:var(--text-3);font-weight:400;margin-left:4px}
+  .kpi .d{font-size:11px;color:var(--text-3);margin-top:4px;font-family:var(--mono)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+  .card h3{font-size:13.5px;margin:0 0 2px}
+  .card .cap{font-size:11.5px;color:var(--text-3);margin-bottom:10px}
+  .cv{position:relative;height:320px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+  th{color:var(--text-3);font-weight:500;font-size:11.5px}
+  th:first-child,td:first-child{text-align:left}
+  td{font-family:var(--mono)}
+  .tblwrap{overflow-x:auto}
+  .foot{font-size:11.5px;color:var(--text-3);line-height:1.6}
+  @media (max-width:860px){
+    .app{grid-template-columns:1fr}
+    aside{position:static;height:auto;max-height:46vh;border-right:0;border-bottom:1px solid var(--line)}
+    main{padding:16px}
+    .cv{height:260px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <h1>DRAM·NAND 현물가 트래커</h1>
+      <div class="meta" id="meta">data.js 를 불러오는 중입니다…</div>
+    </div>
+    <div id="side"></div>
+  </aside>
+  <main>
+    <div class="head"><h2 id="title">데이터 로딩 중…</h2><span class="tag" id="cat"></span><span class="tag" id="unit"></span></div>
+    <div class="sub" id="stamp"></div>
+    <div class="bar">
+      <label>기간</label>
+      <div class="seg" id="range"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <h3>세션 평균가 추이</h3>
+      <div class="cap" id="cap1">USD</div>
+      <div class="cv"><canvas id="c1" aria-label="선택 품목 세션 평균가 추이"></canvas></div>
+    </div>
+    <div class="card">
+      <h3 id="t2">같은 구분 품목 비교</h3>
+      <div class="cap">기간 첫 관측값을 100으로 둔 지수입니다. 범례를 누르면 품목을 숨길 수 있습니다.</div>
+      <div class="cv"><canvas id="c2" aria-label="같은 구분 품목 지수 비교"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>최근 관측값</h3>
+      <div class="cap" id="cap3"></div>
+      <div class="tblwrap"><table id="tbl"></table></div>
+    </div>
+    <div class="foot" id="foot"></div>
+  </main>
+</div>
+<script>
+(function(){
+  const D = window.DRAM_DATA;
+  if(!D){ document.getElementById('meta').textContent='data.js 를 찾지 못했습니다.'; return; }
+
+  const SERIES = ['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'];
+  const RANGES = [['1M',30],['3M',91],['6M',182],['1Y',365],['전체',null]];
+  const all = []; D.categories.forEach(c=>c.items.forEach(it=>all.push({cat:c,it})));
+  const key = (c,it)=>c.name+'|'+it.name;
+  let state = { key: decodeURIComponent(location.hash.slice(1)) || key(all[0].cat, all[0].it), range:'1Y' };
+  if(!all.some(x=>key(x.cat,x.it)===state.key)) state.key = key(all[0].cat, all[0].it);
+
+  const fmt = (v,d)=> v==null?'–':v.toLocaleString('en-US',{minimumFractionDigits:d??(v>=100?1:3),maximumFractionDigits:d??(v>=100?1:3)});
+  const pct = v=> v==null||!isFinite(v)?'–':(v>0?'▲ ':v<0?'▼ ':'')+Math.abs(v*100).toFixed(2)+'%';
+  const cls = v=> v==null||!isFinite(v)||Math.abs(v)<1e-9?'flat':v>0?'up':'down';
+  const addDays = (s,n)=>{const d=new Date(s+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10);};
+  const valueAtOrBefore = (series,date)=>{let r=null; for(const p of series){ if(p[0]<=date) r=p; else break;} return r;};
+  const prev = s => s.length>1 ? s[s.length-2] : null;
+
+  // 사이드바
+  const side = document.getElementById('side');
+  D.categories.forEach(c=>{
+    const g = document.createElement('div'); g.className='grp';
+    g.innerHTML = `<div class="grp-h">${c.name}<span>${c.freq} · ${c.lastUpdate||''}</span></div>`;
+    c.items.forEach(it=>{
+      const s=it.series, last=s[s.length-1], p=prev(s), ch = p? last[1]/p[1]-1 : null;
+      const b=document.createElement('button'); b.className='it'; b.dataset.key=key(c,it);
+      b.innerHTML=`<span class="nm" title="${it.name}">${it.name}</span><span class="px">${fmt(last[1])}</span><span class="chg ${cls(ch)}">${pct(ch)}</span>`;
+      b.onclick=()=>{state.key=b.dataset.key; history.replaceState(null,'','#'+encodeURIComponent(state.key)); render();};
+      g.appendChild(b);
+    });
+    side.appendChild(g);
+  });
+  document.getElementById('meta').innerHTML = `생성 ${D.generated}<br>출처 DRAMeXchange 세션 평균가 (USD)`;
+
+  // 기간 버튼
+  const rg=document.getElementById('range');
+  RANGES.forEach(([lab])=>{const b=document.createElement('button'); b.textContent=lab; b.onclick=()=>{state.range=lab; render();}; rg.appendChild(b);});
+
+  Chart.defaults.font.family = "Pretendard, -apple-system, sans-serif";
+  Chart.defaults.color = '#5f6670';
+  const crosshair = { id:'crosshair', afterDatasetsDraw(ch){ const a=ch.tooltip&&ch.tooltip.getActiveElements(); if(!a||!a.length) return;
+      const x=a[0].element.x, {top,bottom}=ch.chartArea, g=ch.ctx; g.save(); g.strokeStyle='#c4c9cf'; g.lineWidth=1; g.setLineDash([3,3]);
+      g.beginPath(); g.moveTo(x,top); g.lineTo(x,bottom); g.stroke(); g.restore(); } };
+  const baseOpts = (yTitle)=>({
+    responsive:true, maintainAspectRatio:false, animation:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{ legend:{display:false}, tooltip:{backgroundColor:'#191919',padding:10,titleFont:{weight:'600'},bodyFont:{family:"'IBM Plex Mono', monospace"},boxPadding:4} },
+    scales:{
+      x:{grid:{display:false},border:{color:'#e6e8eb'},ticks:{maxTicksLimit:window.innerWidth<600?4:8,maxRotation:0,autoSkip:true}},
+      y:{grid:{color:'#eef0f2'},border:{display:false},title:{display:!!yTitle,text:yTitle,color:'#8b929b',font:{size:11}},ticks:{maxTicksLimit:6}}
+    }
+  });
+  let c1, c2;
+
+  function render(){
+    const sel = all.find(x=>key(x.cat,x.it)===state.key), {cat,it}=sel, s=it.series, last=s[s.length-1], L=it.latest||{};
+    document.querySelectorAll('.it').forEach(b=>b.classList.toggle('on',b.dataset.key===state.key));
+    [...rg.children].forEach(b=>b.classList.toggle('on',b.textContent===state.range));
+    document.getElementById('title').textContent = it.name;
+    document.getElementById('cat').textContent = cat.name+' · '+cat.freq;
+    document.getElementById('unit').textContent = 'USD / '+cat.unit;
+    document.getElementById('stamp').textContent = `최종 공시 ${L.date||last[0]} ${L.time||''} (GMT+8)`+(L.high!=null?` · 고가 ${fmt(L.high)} / 저가 ${fmt(L.low)}`:'');
+
+    // KPI
+    const p = prev(s);
+    const ytdBase = valueAtOrBefore(s, (last[0].slice(0,4)-1)+'-12-31');
+    const k = [
+      ['최신 세션 평균가', fmt(last[1]), `<small>USD</small>`, last[0]],
+      ['전회 대비', null, null, p? `vs ${p[0]}`:'', p? last[1]/p[1]-1:null],
+      ['1개월', null,null,'', ...rel(30)],
+      ['3개월', null,null,'', ...rel(91)],
+      ['연초 대비', null,null, ytdBase?`vs ${ytdBase[0]}`:'', ytdBase? last[1]/ytdBase[1]-1:null],
+      ['1년', null,null,'', ...rel(365)],
+    ];
+    function rel(n){ const b=valueAtOrBefore(s, addDays(last[0],-n)); return b? [last[1]/b[1]-1, b[0]] : [null,null]; }
+    document.getElementById('kpis').innerHTML = k.map(([lab,v,u,d,ch,bd])=>{
+      if(v!=null) return `<div class="kpi"><div class="k">${lab}</div><div class="v">${v}${u}</div><div class="d">${d}</div></div>`;
+      return `<div class="kpi"><div class="k">${lab}</div><div class="v ${cls(ch)}">${pct(ch)}</div><div class="d">${bd?('vs '+bd):(d||'')}</div></div>`;
+    }).join('');
+
+    // 기간 필터
+    const days = RANGES.find(r=>r[0]===state.range)[1];
+    const from = days? addDays(last[0],-days) : '0000';
+    const cut = s.filter(p=>p[0]>=from);
+
+    const ds1 = {data:cut.map(p=>p[1]), borderColor:'#257de0', backgroundColor:'rgba(37,125,224,.08)', fill:true, borderWidth:2, pointRadius:0, pointHoverRadius:5, pointHoverBorderWidth:2, pointHoverBorderColor:'#fff', pointHoverBackgroundColor:'#257de0', tension:0.15, label:it.name};
+    const o1 = baseOpts('USD'); o1.plugins.tooltip.callbacks = {label:c=>' '+fmt(c.parsed.y)+' USD'};
+    document.getElementById('cap1').textContent = `${cut.length}개 공시일 · USD / ${cat.unit}`;
+    if(c1) c1.destroy();
+    c1 = new Chart(document.getElementById('c1'), {type:'line', data:{labels:cut.map(p=>p[0]), datasets:[ds1]}, options:o1, plugins:[crosshair]});
+
+    // 같은 구분 지수 비교 (품목 색은 구분 내 고정 순서)
+    const dates = [...new Set(cat.items.flatMap(x=>x.series.filter(p=>p[0]>=from).map(p=>p[0])))].sort();
+    const ds2 = cat.items.map((x,i)=>{
+      const m = new Map(x.series.map(p=>[p[0],p[1]])); const first = x.series.find(p=>p[0]>=from);
+      const on = key(cat,x)===state.key;
+      return {label:x.name, data:dates.map(d=>m.has(d)&&first? m.get(d)/first[1]*100 : null), spanGaps:true,
+        borderColor:SERIES[i%8], backgroundColor:SERIES[i%8], borderWidth:on?3:1.6, pointRadius:0, pointHoverRadius:4, tension:0.15, order:on?0:1};
+    });
+    const o2 = baseOpts('지수 (기간 시작 = 100)');
+    o2.plugins.legend = {display:true, position:'bottom', labels:{boxWidth:10, boxHeight:10, usePointStyle:true, pointStyle:'rectRounded', color:'#191919', font:{size:11.5}}};
+    o2.plugins.tooltip.callbacks = {label:c=> c.parsed.y==null?null:` ${c.dataset.label}  ${c.parsed.y.toFixed(1)}`};
+    o2.plugins.tooltip.itemSort = (a,b)=>b.parsed.y-a.parsed.y;
+    document.getElementById('t2').textContent = cat.name+' 품목 비교';
+    if(c2) c2.destroy();
+    c2 = new Chart(document.getElementById('c2'), {type:'line', data:{labels:dates, datasets:ds2}, options:o2, plugins:[crosshair]});
+
+    // 표
+    const rows = s.slice(-20).reverse();
+    document.getElementById('cap3').textContent = `최근 ${rows.length}개 공시일 · 세션 평균가 (USD)`;
+    document.getElementById('tbl').innerHTML = '<tr><th>공시일</th><th>평균가</th><th>전회 대비</th></tr>' +
+      rows.map((r,i)=>{ const pr = s[s.length-2-i]; const ch = pr? r[1]/pr[1]-1 : null;
+        return `<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td class="${cls(ch)}">${pct(ch)}</td></tr>`; }).join('');
+  }
+
+  document.getElementById('foot').innerHTML =
+    '구분별 최종 공시: ' + D.categories.map(c=>`${c.name} ${c.lastUpdate}`).join(' · ') +
+    `<br>DRAM 칩은 하루 마지막 세션, 모듈·NAND는 주간 공시값입니다. 출처: <a href="${D.source}" target="_blank" rel="noopener">DRAMeXchange</a>`;
+  render();
+})();
+</script>
+</body>
+</html>
