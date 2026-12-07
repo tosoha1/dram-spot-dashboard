@@ -2,9 +2,10 @@ name: DRAMeXchange 현물가 업데이트
 
 on:
   schedule:
-    # GitHub cron은 UTC 기준입니다. DRAM 칩 마지막 세션은 18:10(GMT+8) = 19:10 KST.
-    - cron: "40 10 * * 1-5"   # 19:40 KST (평일)
-    - cron: "30 13 * * 1-5"   # 22:30 KST 재시도 (지연 공시·cron 지연 대비)
+    # UTC 기준. 평일 12:15~23:15 KST 매시 15분에 확인합니다.
+    # 낮 세션, 월요일 주간(모듈·NAND) 공시, 18:10(GMT+8) 마감 세션을 1시간 안에 반영합니다.
+    # 새 공시가 없으면 아무것도 커밋하지 않습니다.
+    - cron: "15 3-14 * * 1-5"
   workflow_dispatch:           # Actions 탭에서 수동 실행
 
 permissions:
@@ -18,9 +19,11 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          ref: main            # 다시 실행(Re-run)해도 항상 최신 main에서 시작
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -39,5 +42,6 @@ jobs:
             echo "변경 없음"
           else
             git commit -m "data: DRAMeXchange 현물가 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') KST"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
