@@ -2102,6 +2102,9 @@ date,time,category,item,high,low,session_high,session_low,avg,change_pct,source
 2026-12-14,18:10,DRAM 칩,DDR4 8Gb (1Gx8) eTT,4.9,4.3,4.9,4.3,4.736,-1.74,www.dramexchange.com
 2026-12-14,18:10,DRAM 칩,DDR5 16Gb (2Gx8) 4800/5600,67.0,37.5,67.0,37.5,54.0,-1.52,www.dramexchange.com
 2026-12-14,18:10,DRAM 칩,DDR5 16Gb (2Gx8) eTT,32.0,30.3,32.0,30.3,30.7,0.0,www.dramexchange.com
+2026-12-14,14:40,NAND 웨이퍼,128Gb TLC,15.0,8.0,15.0,8.0,9.967,0.0,www.dramexchange.com
+2026-12-14,14:40,NAND 웨이퍼,256Gb TLC,14.0,7.5,14.0,7.5,11.571,-8.86,www.dramexchange.com
+2026-12-14,14:40,NAND 웨이퍼,512Gb TLC,14.0,7.5,14.0,7.5,9.375,-6.89,www.dramexchange.com
 2026-12-15,18:10,DRAM 칩,DDR3 4Gb 512Mx8 1600/1866,23.0,9.15,23.0,9.15,13.895,0.94,www.dramexchange.com
 2026-12-15,18:10,DRAM 칩,DDR4 16Gb (2Gx8) 3200,98.0,39.8,98.0,39.8,69.0,-0.9,www.dramexchange.com
 2026-12-15,18:10,DRAM 칩,DDR4 16Gb (2Gx8) eTT,11.3,9.7,11.3,9.7,10.825,-1.37,www.dramexchange.com
@@ -2130,3 +2133,10 @@ date,time,category,item,high,low,session_high,session_low,avg,change_pct,source
 2026-12-18,18:10,DRAM 칩,DDR4 8Gb (1Gx8) eTT,4.7,4.1,4.7,4.1,4.46,-1.33,www.dramexchange.com
 2026-12-18,18:10,DRAM 칩,DDR5 16Gb (2Gx8) 4800/5600,65.0,35.0,65.0,35.0,51.333,-1.28,www.dramexchange.com
 2026-12-18,18:10,DRAM 칩,DDR5 16Gb (2Gx8) eTT,32.0,29.0,32.0,29.0,30.15,-0.33,www.dramexchange.com
+2026-12-21,11:00,DRAM 칩,DDR3 4Gb 512Mx8 1600/1866,23.5,9.15,23.5,9.15,13.849,0.0,www.dramexchange.com
+2026-12-21,11:00,DRAM 칩,DDR4 16Gb (2Gx8) 3200,94.0,37.0,94.0,37.0,66.5,-0.75,www.dramexchange.com
+2026-12-21,11:00,DRAM 칩,DDR4 16Gb (2Gx8) eTT,10.8,9.4,10.8,9.4,10.4,-0.95,www.dramexchange.com
+2026-12-21,11:00,DRAM 칩,DDR4 8Gb (1Gx8) 3200,62.0,23.4,62.0,23.4,38.8,-0.51,www.dramexchange.com
+2026-12-21,11:00,DRAM 칩,DDR4 8Gb (1Gx8) eTT,4.65,4.05,4.65,4.05,4.4,-1.35,www.dramexchange.com
+2026-12-21,11:00,DRAM 칩,DDR5 16Gb (2Gx8) 4800/5600,64.0,34.5,64.0,34.5,51.0,-0.65,www.dramexchange.com
+2026-12-21,11:00,DRAM 칩,DDR5 16Gb (2Gx8) eTT,31.8,28.7,31.8,28.7,30.0,-0.5,www.dramexchange.com
