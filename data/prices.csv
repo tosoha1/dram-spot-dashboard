@@ -2095,6 +2095,9 @@ date,time,category,item,high,low,session_high,session_low,avg,change_pct,source
 2026-12-11,18:10,DRAM 칩,DDR4 8Gb (1Gx8) eTT,5.0,4.5,5.0,4.5,4.82,-1.27,www.dramexchange.com
 2026-12-11,18:10,DRAM 칩,DDR5 16Gb (2Gx8) 4800/5600,68.0,38.0,68.0,38.0,54.833,-1.79,www.dramexchange.com
 2026-12-11,18:10,DRAM 칩,DDR5 16Gb (2Gx8) eTT,32.0,30.3,32.0,30.3,30.7,-0.16,www.dramexchange.com
+2026-12-14,14:40,DRAM 모듈,DDR4 UDIMM 16GB 3200,178.0,151.0,178.0,151.0,162.05,-0.19,www.dramexchange.com
+2026-12-14,14:40,DRAM 모듈,DDR5 RDIMM 32GB 4800/5600,1400.0,1150.0,1400.0,1150.0,1320.0,-3.3,www.dramexchange.com
+2026-12-14,14:40,DRAM 모듈,DDR5 UDIMM 16GB 4800/5600,278.0,225.0,278.0,225.0,243.6,-0.03,www.dramexchange.com
 2026-12-14,18:10,DRAM 칩,DDR3 4Gb 512Mx8 1600/1866,22.6,9.15,22.6,9.15,13.765,0.0,www.dramexchange.com
 2026-12-14,18:10,DRAM 칩,DDR4 16Gb (2Gx8) 3200,98.0,39.8,98.0,39.8,69.625,-1.42,www.dramexchange.com
 2026-12-14,18:10,DRAM 칩,DDR4 16Gb (2Gx8) eTT,11.4,9.8,11.4,9.8,10.975,-1.57,www.dramexchange.com
@@ -2105,6 +2108,10 @@ date,time,category,item,high,low,session_high,session_low,avg,change_pct,source
 2026-12-14,14:40,NAND 웨이퍼,128Gb TLC,15.0,8.0,15.0,8.0,9.967,0.0,www.dramexchange.com
 2026-12-14,14:40,NAND 웨이퍼,256Gb TLC,14.0,7.5,14.0,7.5,11.571,-8.86,www.dramexchange.com
 2026-12-14,14:40,NAND 웨이퍼,512Gb TLC,14.0,7.5,14.0,7.5,9.375,-6.89,www.dramexchange.com
+2026-12-14,14:40,NAND 플래시,MLC 32Gb 4GBx8,24.0,20.65,24.0,20.65,21.283,0.39,www.dramexchange.com
+2026-12-14,14:40,NAND 플래시,MLC 64Gb 8GBx8,55.0,42.8,55.0,42.8,45.333,0.55,www.dramexchange.com
+2026-12-14,14:40,NAND 플래시,SLC 1Gb 128MBx8,3.65,2.8,3.65,2.8,3.335,-0.09,www.dramexchange.com
+2026-12-14,14:40,NAND 플래시,SLC 2Gb 256MBx8,4.75,4.4,4.75,4.4,4.588,-0.04,www.dramexchange.com
 2026-12-15,18:10,DRAM 칩,DDR3 4Gb 512Mx8 1600/1866,23.0,9.15,23.0,9.15,13.895,0.94,www.dramexchange.com
 2026-12-15,18:10,DRAM 칩,DDR4 16Gb (2Gx8) 3200,98.0,39.8,98.0,39.8,69.0,-0.9,www.dramexchange.com
 2026-12-15,18:10,DRAM 칩,DDR4 16Gb (2Gx8) eTT,11.3,9.7,11.3,9.7,10.825,-1.37,www.dramexchange.com
@@ -2133,10 +2140,10 @@ date,time,category,item,high,low,session_high,session_low,avg,change_pct,source
 2026-12-18,18:10,DRAM 칩,DDR4 8Gb (1Gx8) eTT,4.7,4.1,4.7,4.1,4.46,-1.33,www.dramexchange.com
 2026-12-18,18:10,DRAM 칩,DDR5 16Gb (2Gx8) 4800/5600,65.0,35.0,65.0,35.0,51.333,-1.28,www.dramexchange.com
 2026-12-18,18:10,DRAM 칩,DDR5 16Gb (2Gx8) eTT,32.0,29.0,32.0,29.0,30.15,-0.33,www.dramexchange.com
-2026-12-21,11:00,DRAM 칩,DDR3 4Gb 512Mx8 1600/1866,23.5,9.15,23.5,9.15,13.849,0.0,www.dramexchange.com
-2026-12-21,11:00,DRAM 칩,DDR4 16Gb (2Gx8) 3200,94.0,37.0,94.0,37.0,66.5,-0.75,www.dramexchange.com
-2026-12-21,11:00,DRAM 칩,DDR4 16Gb (2Gx8) eTT,10.8,9.4,10.8,9.4,10.4,-0.95,www.dramexchange.com
-2026-12-21,11:00,DRAM 칩,DDR4 8Gb (1Gx8) 3200,62.0,23.4,62.0,23.4,38.8,-0.51,www.dramexchange.com
-2026-12-21,11:00,DRAM 칩,DDR4 8Gb (1Gx8) eTT,4.65,4.05,4.65,4.05,4.4,-1.35,www.dramexchange.com
-2026-12-21,11:00,DRAM 칩,DDR5 16Gb (2Gx8) 4800/5600,64.0,34.5,64.0,34.5,51.0,-0.65,www.dramexchange.com
-2026-12-21,11:00,DRAM 칩,DDR5 16Gb (2Gx8) eTT,31.8,28.7,31.8,28.7,30.0,-0.5,www.dramexchange.com
+2026-12-21,14:40,DRAM 칩,DDR3 4Gb 512Mx8 1600/1866,23.5,9.15,23.5,9.15,13.849,0.0,www.dramexchange.com
+2026-12-21,14:40,DRAM 칩,DDR4 16Gb (2Gx8) 3200,94.0,37.0,94.0,37.0,66.25,-1.12,www.dramexchange.com
+2026-12-21,14:40,DRAM 칩,DDR4 16Gb (2Gx8) eTT,10.8,9.4,10.8,9.4,10.4,-0.95,www.dramexchange.com
+2026-12-21,14:40,DRAM 칩,DDR4 8Gb (1Gx8) 3200,62.0,23.4,61.0,23.4,38.8,-0.51,www.dramexchange.com
+2026-12-21,14:40,DRAM 칩,DDR4 8Gb (1Gx8) eTT,4.65,4.05,4.65,4.05,4.4,-1.35,www.dramexchange.com
+2026-12-21,14:40,DRAM 칩,DDR5 16Gb (2Gx8) 4800/5600,64.0,34.5,64.0,34.5,50.833,-0.97,www.dramexchange.com
+2026-12-21,14:40,DRAM 칩,DDR5 16Gb (2Gx8) eTT,31.8,28.7,31.8,28.7,30.0,-0.5,www.dramexchange.com
